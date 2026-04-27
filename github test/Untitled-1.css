@@ -1,0 +1,314 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    --primary-color: #ffdcec;
+    --accent-color: #ffbea6;
+    --text-color: #361800;
+}
+
+.nav-bar{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    position: relative;
+    background-color: var(--primary-color);
+    padding: 12px 20px;
+}
+
+.logo img{width: 40px;}
+.logo a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.0rem;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.menu{display: flex;}
+.menu li{padding-left: 30px;}
+.menu li a{
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-color);
+    text-align: center;
+    transition: 0.15s ease-in-out;
+    position: relative;
+    text-transform: uppercase;
+}
+.menu li a::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--text-color);
+    transition: 0.15s ease-in-out;
+}
+.menu li a:hover:after{width: 100%;}
+.open-menu , .close-menu{
+    position: absolute;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: none;
+}
+.open-menu{
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+.close-menu{
+    top: 20px;
+    right: 20px;
+}
+#check{display: none;}
+@media(max-width: 610px){
+    .menu{
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 80%;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        z-index: 100;
+        background-color: var(--primary-color);
+        transition: all 0.2s ease-in-out;
+    }
+    .menu li {margin-top: 40px;}
+    .menu li a{padding: 10px;}
+    .open-menu , .close-menu{display: block;}
+    #check:checked ~ .menu{right: 0;}
+    #check:checked ~ #overlay {
+        height: 100%;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9;
+    }
+}
+
+.first-sec {
+    width: 100%;
+    height: 100vh;
+    /* Animation stays exactly as you had it */
+    background-image: url('main-entour.jpg');
+    background-size: cover;
+    background-position: center;
+    animation: change 10s infinite ease-in-out;
+    
+    /* ADD THESE TO CENTER THE CONTENT */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertical center */
+    align-items: center;     /* Horizontal center */
+}
+
+@keyframes change {
+    0% { background-image: url('main-entour.jpg'); }
+    33% { background-image: url('main-entour-two.jpg'); }
+    66% { background-image: url('main-entour-three.jpg'); }
+}
+
+.image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Removed the fixed height to prevent clipping on mobile */
+}
+
+/* --- BASE STYLE (LAPTOP / DESKTOP) --- */
+.image-title-container {
+    position: relative; 
+    /* Increased from 50% to 75% for better laptop visibility */
+    width: 75%; 
+    max-width: 900px;
+    height: auto;
+    transition: all 0.3s ease;
+    display: block;
+    /* Optional: adds a slight glow to help it pop against busy photos */
+    filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.3)); 
+}
+
+/* --- TABLET VIEW --- */
+@media screen and (max-width: 1024px) {
+    .image-title-container {
+        /* Increased to 85% so it fills the screen width more on iPads */
+        width: 85%; 
+    }
+}
+
+/* --- CELLPHONE VIEW --- */
+@media screen and (max-width: 610px) {
+    .image-title-container {
+        /* On small phones, it needs to be nearly full width (95%) to be readable */
+        width: 95%; 
+        max-width: none; 
+    }
+}
+
+/* Ensure it stays centered and appropriately sized on small screens */
+@media (max-width: 768px) {
+    .image-title-container {
+        width: 85%;
+    }
+}
+.main-carousel{
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 120px;
+}
+.carousel-background{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* --- MOST POPULAR / RECENT SECTION (GRID) --- */
+
+.main-services {
+    position: relative;
+    width: 100%;
+    /* Ensure the section is tall enough to show the image */
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    box-sizing: border-box;
+    overflow: visible;
+
+    /* APPLY THE IMAGE HERE */
+    background-image: url('main-bg-image.jpeg'); /* Use your specific image filename */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.carousel-title {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 60px;
+    color: var(--text-color);
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+
+.carousel-container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
+}
+
+.product-group {
+    display: grid;
+    /* 3 items across (MAGKATABI) like the video */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    width: 100%;
+    animation: none; 
+}
+
+.product {
+    /* Your original colors */
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    background: rgb(255, 137, 133); 
+    color: rgb(136, 85, 19); 
+    font-size: 2.5rem;
+    border-radius: .2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+
+    /* THE SCROLL ANIMATION */
+    animation: appear linear;
+    animation-timeline: view(); 
+    animation-range: entry 0% cover 40%; 
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.product:hover {
+    transform: scale(1.1);
+    background: rgb(255, 100, 95);
+    cursor: pointer;
+}
+
+/* --- FOOTER STYLES --- */
+footer{
+    background-color: var(--primary-color);
+}
+.main-footer-container{
+    width: 100%;
+    padding: 70px 30px 20px;
+}
+.social-icons{
+    display: flex;
+    justify-content: center;
+}
+.social-icons a{
+    text-decoration: none;
+    padding: 10px;
+    background-color: var(--text-color);
+    margin: 10px;
+    border-radius: 50%;
+}
+.social-icons a i{
+    font-size: 2em;
+    color: var(--primary-color);
+    opacity: 0.9;
+}
+.main-footer-nav ul{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+.main-footer-nav ul li a{
+    color: var(--text-color);
+    margin: 20px;
+    text-decoration: none;
+    font-size: 1.3em;
+}
+.main-footer-bottom{
+    padding: 20px;
+    text-align: center;
+}
